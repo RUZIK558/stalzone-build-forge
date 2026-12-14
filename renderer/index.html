@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stalzone Build Forge</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <div><strong>STALZONE BUILD FORGE</strong><small>сборки артефактов · IceMan Free</small></div>
+    </div>
+    <div class="top-actions">
+      <span id="routerBadge" class="badge badge-off">9Router: проверяем…</span>
+      <button id="themeBtn" class="icon-btn" title="Сменить тему">◐</button>
+      <button id="settingsBtn" class="icon-btn" title="Подключение 9Router">⚙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <h1>Параметры сборки</h1>
+      <p class="muted">Данные артефактов и цен берутся напрямую из калькулятора stalzone.wiki.</p>
+
+      <div class="field">
+        <label>Бюджет <span class="muted">(0 — без лимита)</span></label>
+        <input id="budget" type="number" min="0" step="100000" value="0" placeholder="Например, 50000000">
+      </div>
+
+      <div class="field">
+        <label>Режим <span class="muted">(можно оба — тогда получится два варианта)</span></label>
+        <div class="chips" id="modeChips">
+          <button class="chip active" data-mode="sessions">Сессионки</button>
+          <button class="chip" data-mode="open">Опен мир</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Цели</label>
+        <div class="chips" id="goalChips">
+          <button class="chip active" data-goal="healing">Лечение</button>
+          <button class="chip active" data-goal="speed">Скорость</button>
+          <button class="chip" data-goal="weight">Вес</button>
+          <button class="chip" data-goal="survival">Живучесть</button>
+        </div>
+      </div>
+
+      <div class="field two">
+        <div><label>Качество артефактов, %</label><input id="quality" type="number" min="100" max="190" step="5" value="145"></div>
+        <div><label>Заточка</label><input id="level" type="number" min="0" max="15" step="5" value="15"></div>
+      </div>
+
+      <div class="field">
+        <label>Контейнеры <span class="muted">(слоты = ёмкость)</span></label>
+        <div id="containers" class="container-list"><span class="muted">Загружаем список…</span></div>
+      </div>
+
+      <button id="buildBtn" class="primary">Собрать сборку</button>
+      <p id="error" class="error"></p>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="result-head">
+        <h1>Результат</h1>
+        <button id="copyBtn" class="ghost" disabled>Скопировать</button>
+      </div>
+      <div id="advice" class="advice hidden"></div>
+      <div id="results"><div class="empty">Нажмите «Собрать сборку». Каждая сборка обязательно содержит восстановление выносливости.</div></div>
+    </section>
+  </main>
+
+  <div id="onboarding" class="overlay hidden">
+    <div class="modal">
+      <h2>Подключение 9Router</h2>
+      <p class="muted">Это занимает минуту. Приложение само запустит локальный сервер и проверит модель <strong>IceMan Free</strong>.</p>
+      <ol class="steps">
+        <li><strong>Проверьте пути.</strong> Обычно они уже заполнены — 9Router стоит в <code>%LOCALAPPDATA%\9router-runtime</code>.</li>
+        <li><strong>Нажмите «Запустить и проверить».</strong> Если сервер уже работает, приложение это увидит само.</li>
+        <li><strong>Вставьте ключ</strong> из панели 9Router, если поле пусто. Он подтягивается из <code>opencode.json</code>, если найден.</li>
+      </ol>
+      <div class="field"><label>node.exe</label><input id="nodePath" type="text"></div>
+      <div class="field"><label>custom-server.js</label><input id="serverPath" type="text"></div>
+      <div class="field"><label>Адрес API</label><input id="apiBase" type="text"></div>
+      <div class="field"><label>Ключ 9Router</label><input id="apiKey" type="password" placeholder="sk-…"></div>
+      <div class="field"><label>Модель</label><input id="model" type="text" value="oc/iceman-free" readonly></div>
+      <p id="setupStatus" class="status"></p>
+      <div class="modal-actions">
+        <button id="checkBtn" class="primary">Запустить и проверить</button>
+        <button id="skipBtn" class="ghost">Пропустить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

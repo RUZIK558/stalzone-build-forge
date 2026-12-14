@@ -1,0 +1,34 @@
+{
+  "name": "stalzone-build-forge",
+  "version": "1.0.0",
+  "description": "Desktop builder for STALZONE artifact builds (IceMan Free + stalzone.wiki API)",
+  "main": "main.js",
+  "author": "proru",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.stalzone.buildforge",
+    "productName": "Stalzone Build Forge",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "build-engine.js", "renderer/**/*", "assets/**/*"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Stalzone Build Forge"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  }
+}
