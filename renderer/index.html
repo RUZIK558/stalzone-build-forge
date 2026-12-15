@@ -1,0 +1,115 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src http://localhost:20128 http://127.0.0.1:20128 https://stalzone.wiki; img-src 'self' https: data:;">
+  <title>АртеФорж</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">А</div>
+      <div>
+        <h1>АртеФорж</h1>
+        <p class="subtitle">Сборки артефактов STALZONE по живым данным stalzone.wiki</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="routerBadge" class="badge warn">9Router: проверка…</span>
+      <button id="themeBtn" class="ghost" title="Переключить тему">Тема</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Параметры сборки</h2>
+
+      <div id="setupCard" class="setup hidden">
+        <h3>Быстрая настройка 9Router (автоматически)</h3>
+        <p>При первом запуске АртеФорж сам находит 9Router и модель <strong>IceMan Free</strong>. Нажмите одну кнопку — остальное сделает приложение.</p>
+        <ol>
+          <li>Нажмите <strong>«Подключить 9Router»</strong> ниже.</li>
+          <li>Если 9Router не установлен — установите его, потом нажмите кнопку ещё раз.</li>
+          <li>После статуса «готов» просто подбирайте сборки.</li>
+        </ol>
+        <button id="autoSetupBtn" class="primary">Подключить 9Router</button>
+        <div id="setupStatus" class="status"></div>
+      </div>
+
+      <div class="field">
+        <label>Бюджет (₽)</label>
+        <input id="budget" type="number" min="0" step="100000" placeholder="Например 20000000">
+      </div>
+
+      <label class="checkline"><input id="autoQuality" type="checkbox" checked> <span>Автоподбор качества и заточки под бюджет (лучшее, что влезает)</span></label>
+
+      <div class="field two">
+        <div>
+          <label>Качество (%)</label>
+          <input id="quality" type="number" min="1" max="200" value="145">
+        </div>
+        <div>
+          <label>Заточка</label>
+          <input id="level" type="number" min="0" max="15" value="15">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Режим</label>
+        <select id="mode">
+          <option value="both">По-разному (показать опен и сессионки)</option>
+          <option value="open">Опен мир</option>
+          <option value="sessions">Сессионки</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Цели сборки</label>
+        <div class="goals">
+          <label class="goal"><input type="checkbox" value="healing" checked> Лечение</label>
+          <label class="goal"><input type="checkbox" value="speed" checked> Скорость</label>
+          <label class="goal"><input type="checkbox" value="stamina"> Выносливость</label>
+          <label class="goal"><input type="checkbox" value="health"> Живучесть</label>
+          <label class="goal"><input type="checkbox" value="weight"> Перенос веса</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Контейнер <span class="muted">(выберите рюкзак и/или разгрузку)</span></label>
+        <small class="muted">Ничего не выбрано по умолчанию — отметьте нужный контейнер. Своя защита контейнера учитывается автоматически.</small>
+        <div id="containers" class="container-list"><span class="muted">Загружаем список…</span></div>
+      </div>
+
+      <div class="hint-box">
+        <strong>Как считается баланс:</strong> лимит накопления у каждого типа — <strong>10</strong>. Цель — добрать до <strong>9,99</strong> (максимум эффективности). У каждого контейнера своя защита/накопления — они учитываются. Глубокий минус = слот потрачен впустую.
+      </div>
+
+      <div class="field">
+        <label>Добавить от себя <span class="muted">(послание ИИ — он изменит или учтёт сборку)</span></label>
+        <textarea id="userNote" rows="2" placeholder="Например: замени Вихрь на Янтарник; добавь Контроль; убери Криоген; сделай упор на лечение"></textarea>
+      </div>
+
+      <button id="buildBtn" class="primary">Подобрать сборки</button>
+      <p id="error" class="error"></p>
+    </section>
+
+    <section class="panel results-panel">
+      <div class="results-head">
+        <div>
+          <h2>Результат</h2>
+          <p class="muted" id="resultMeta">Укажите бюджет и нажмите «Подобрать сборки».</p>
+        </div>
+        <button id="copyBtn" class="ghost">Скопировать</button>
+      </div>
+      <div id="recommendations" class="recommendations hidden"></div>
+      <div id="results" class="results"></div>
+      <div id="advice" class="advice hidden"></div>
+      <p class="muted legend">Заражения: <span class="good">у лимита (≈9,99 из 10) — максимум эффективности</span>; <span class="bad">выше лимита — вред</span>; глубокий минус — потраченный слот.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

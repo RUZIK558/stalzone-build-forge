@@ -1,0 +1,40 @@
+{
+  "name": "stalzone-build-forge",
+  "version": "1.0.0",
+  "description": "Desktop builder for STALZONE artifact builds (IceMan Free + stalzone.wiki API)",
+  "main": "main.js",
+  "author": "proru",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/engine.test.js tests/prices.test.js tests/detect.test.js tests/balance.test.js tests/instruction.test.js tests/variants.test.js",
+    "dist": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.stalzone.buildforge",
+    "productName": "АртеФорж",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "build-engine.js", "price-cache.js", "router-detect.js", "instruction.js", "renderer/**/*", "assets/**/*"],
+    "extraResources": [
+      { "from": "setup-9router.js", "to": "setup-9router.js" },
+      { "from": "setup-9router.bat", "to": "setup-9router.bat" }
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "АртеФорж",
+      "include": "build/installer.nsh"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  }
+}
